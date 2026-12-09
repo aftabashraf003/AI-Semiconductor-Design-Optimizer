@@ -1,2 +1,6 @@
 design,data_width,acc_width,num_pe,enable,logical_cells,provenance,yosys_version
-mac_unit,8,32,1,false,543,user_reported_colab,
+and_gate,1,,,,1,saved_colab_output,0.33
+xor_gate,1,,,,1,saved_colab_output,0.33
+half_adder,1,,,,2,saved_colab_output,0.33
+full_adder,1,,,,5,saved_colab_output,0.33
+mac_unit,8,32,1,false,543,saved_colab_output,0.33
