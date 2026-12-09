@@ -67,8 +67,8 @@ Hardware Design Validation
 
 - [x] Basic MAC hardware and arithmetic circuits
 - [x] Basic RTL simulation (saved Colab outputs reviewed)
-- [ ] Configurable parallel accelerator validation
-- [ ] Automated synthesis pipeline
+- [x] Configurable parallel accelerator: initial functional tests (author-reported)
+- [ ] Automated synthesis pipeline (implemented; reference validation pending)
 - [ ] Design dataset generation
 - [ ] Machine learning surrogate modelling
 - [ ] Bayesian optimization
@@ -79,14 +79,15 @@ Hardware Design Validation
 
 ## Project Status
 
-**Current phase: configurable parallel MAC architecture (Step 5).**
+**Current phase: automated design-space exploration (Step 6, Cell 37 validation pending).**
 
 | Milestone | Status |
 |---|---|
 | Digital logic and arithmetic RTL | Completed (saved notebook outputs reviewed) |
 | Fixed 8-bit MAC | Simulated and synthesized (saved notebook outputs reviewed) |
-| Parameterized MAC and parallel accelerator | Parameterized MAC source generated in Colab; parallel RTL available in repository; validation pending |
-| Automated synthesis and AI optimization | Planned |
+| Parameterized MAC and parallel accelerator | Initial simulations passed (author-reported); six synthesis measurements recorded |
+| Automated synthesis | Python function implemented; 104 eligible designs; validation pending |
+| AI optimization | Planned |
 
 ### Initial synthesis benchmark
 
@@ -102,11 +103,33 @@ Saved Colab notebook outputs (Yosys 0.33, git sha1 2584903a060; Icarus Verilog 1
 
 The saved MAC simulation produced accumulated values 6, 14 and 19 for the dot product of [2, 4, 1] and [3, 2, 5]. Its synthesis log reports 32 synchronous-reset flip-flops and 511 combinational cells. These are generic logic counts, not measured silicon area, power or timing. Saved outputs were reviewed, not independently rerun.
 
+### Parallel accelerator synthesis (2026-12-09)
+
+Author-reported Colab measurements; current logs and tool version have not been independently reviewed.
+
+| Input bits | Accumulator bits | PEs | Generic logical cells |
+|---:|---:|---:|---:|
+| 8 | 32 | 1 | 543 |
+| 8 | 32 | 2 | 1086 |
+| 8 | 32 | 4 | 2172 |
+| 8 | 32 | 8 | 4344 |
+| 4 | 32 | 4 | 852 |
+| 16 | 32 | 4 | 7056 |
+
+At 8-bit precision, the reported count scales as 543 × PE count across the tested configurations. For four PEs, reducing input precision from 8 to 4 bits reduces cell count by 60.77%; increasing to 16 bits raises it to 7,056. These are generic logic counts, not physical PPA. The reported earlier 48 and 100 cell values were superseded by reruns. The 4-bit count was corrected from 842 to 852.
+
+The author reported parameterized MAC outputs 12, 42, 42 (disabled), 48, 0 (reset), and parallel outputs 6, 8, 5, 6. The design-space grid has 120 combinations, of which 104 satisfy ACC_WIDTH >= 2 * DATA_WIDTH. This condition preserves one full product from zero, not arbitrary accumulation without overflow.
+
+### Automated exploration
+
+Run `python scripts/validate_synthesis.py` from the repository root with Python 3 and Yosys installed. It generates the design-space CSV, synthesizes the six reference configurations sequentially, counts cells from JSON netlists, and writes a validation CSV. It exits nonzero if any count differs. This repository adaptation has not been executed during this update. Batch synthesis of all 104 designs and ML training are pending.
+
 ### Repository structure
 
 - [rtl/](rtl/) — Verilog hardware modules
 - [testbench/](testbench/) — self-checking simulation tests
 - [results/](results/) — reported synthesis measurements
+- [scripts/](scripts/) — design-space generation and automated reference validation
 - [docs/progress.md](docs/progress.md) — research log and limitations
 
 ### Reproduce the experiments

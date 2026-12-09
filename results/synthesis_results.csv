@@ -4,3 +4,9 @@ xor_gate,1,,,,1,saved_colab_output,0.33
 half_adder,1,,,,2,saved_colab_output,0.33
 full_adder,1,,,,5,saved_colab_output,0.33
 mac_unit,8,32,1,false,543,saved_colab_output,0.33
+mac_accelerator,8,32,1,true,543,author_reported,
+mac_accelerator,8,32,2,true,1086,author_reported,
+mac_accelerator,8,32,4,true,2172,author_reported,
+mac_accelerator,8,32,8,true,4344,author_reported,
+mac_accelerator,4,32,4,true,852,author_reported,
+mac_accelerator,16,32,4,true,7056,author_reported,
