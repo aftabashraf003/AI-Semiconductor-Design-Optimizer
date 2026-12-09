@@ -18,6 +18,7 @@ The project aims to combine electronic design automation (EDA), machine learning
 
 ## Proposed Architecture
 
+```
 Hardware Configuration
         |
         v
@@ -37,6 +38,7 @@ Bayesian Optimization
         |
         v
 Hardware Design Validation
+```
 
 ## Technology Stack
 
@@ -63,8 +65,9 @@ Hardware Design Validation
 
 ## Project Roadmap
 
-- [ ] Hardware architecture development
-- [ ] RTL simulation and verification
+- [x] Basic MAC hardware and arithmetic circuits
+- [x] Basic RTL simulation (author-reported)
+- [ ] Configurable parallel accelerator validation
 - [ ] Automated synthesis pipeline
 - [ ] Design dataset generation
 - [ ] Machine learning surrogate modelling
@@ -76,11 +79,39 @@ Hardware Design Validation
 
 ## Project Status
 
-Under active development.
+**Current phase: configurable parallel MAC architecture (Step 5).**
 
-This project is an independent research proof of concept.
-Experimental results will be published following simulation,
-synthesis, and validation.
+| Milestone | Status |
+|---|---|
+| Digital logic and arithmetic RTL | Completed (author-reported experiments) |
+| Fixed 8-bit MAC | Simulated and synthesized (author-reported) |
+| Parameterized MAC and parallel accelerator | Reference RTL implemented; validation pending |
+| Automated synthesis and AI optimization | Planned |
+
+### Initial synthesis benchmark
+
+The fixed unsigned 8-bit MAC with a 32-bit accumulator produced **543 logical cells** in a reported Colab/Yosys run. The tool version and raw synthesis log are not yet available. This is a generic logic count, not measured silicon area, power or timing.
+
+### Repository structure
+
+- [rtl/](rtl/) — Verilog hardware modules
+- [testbench/](testbench/) — self-checking simulation tests
+- [results/](results/) — reported synthesis measurements
+- [docs/progress.md](docs/progress.md) — research log and limitations
+
+### Reproduce the experiments
+
+From the repository root with Icarus Verilog and Yosys installed:
+
+```bash
+for tb in arithmetic mac_unit param_mac accelerator; do
+  iverilog -g2012 -s "${tb}_tb" -o /tmp/semiconductor_sim rtl/*.v "testbench/${tb}_tb.v" && vvp /tmp/semiconductor_sim || exit 1
+done
+yosys -p "read_verilog rtl/mac_unit.v; synth -top mac_unit; stat"
+yosys -p "read_verilog rtl/param_mac.v rtl/mac_accelerator.v; synth -top mac_accelerator -flatten; stat"
+```
+
+The checked-in testbenches are reference implementations and have not yet been independently executed for this update. The parallel architecture exposes separate accumulators, not a reduced dot product. Machine learning, Bayesian optimization and physical PPA evaluation remain future work.
 
 ## Author
 

@@ -1,0 +1,2 @@
+design,data_width,acc_width,num_pe,enable,logical_cells,provenance,yosys_version
+mac_unit,8,32,1,false,543,user_reported_colab,
