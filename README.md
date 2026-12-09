@@ -66,7 +66,7 @@ Hardware Design Validation
 ## Project Roadmap
 
 - [x] Basic MAC hardware and arithmetic circuits
-- [x] Basic RTL simulation (author-reported)
+- [x] Basic RTL simulation (saved Colab outputs reviewed)
 - [ ] Configurable parallel accelerator validation
 - [ ] Automated synthesis pipeline
 - [ ] Design dataset generation
@@ -83,14 +83,24 @@ Hardware Design Validation
 
 | Milestone | Status |
 |---|---|
-| Digital logic and arithmetic RTL | Completed (author-reported experiments) |
-| Fixed 8-bit MAC | Simulated and synthesized (author-reported) |
-| Parameterized MAC and parallel accelerator | Reference RTL implemented; validation pending |
+| Digital logic and arithmetic RTL | Completed (saved notebook outputs reviewed) |
+| Fixed 8-bit MAC | Simulated and synthesized (saved notebook outputs reviewed) |
+| Parameterized MAC and parallel accelerator | Parameterized MAC source generated in Colab; parallel RTL available in repository; validation pending |
 | Automated synthesis and AI optimization | Planned |
 
 ### Initial synthesis benchmark
 
-The fixed unsigned 8-bit MAC with a 32-bit accumulator produced **543 logical cells** in a reported Colab/Yosys run. The tool version and raw synthesis log are not yet available. This is a generic logic count, not measured silicon area, power or timing.
+Saved Colab notebook outputs (Yosys 0.33, git sha1 2584903a060; Icarus Verilog 12.0) establish the following initial benchmarks:
+
+| Design | Generic logical cells |
+|---|---:|
+| AND gate | 1 |
+| XOR gate | 1 |
+| Half adder | 2 |
+| Full adder | 5 |
+| Fixed unsigned 8-bit MAC, 32-bit accumulator | 543 |
+
+The saved MAC simulation produced accumulated values 6, 14 and 19 for the dot product of [2, 4, 1] and [3, 2, 5]. Its synthesis log reports 32 synchronous-reset flip-flops and 511 combinational cells. These are generic logic counts, not measured silicon area, power or timing. Saved outputs were reviewed, not independently rerun.
 
 ### Repository structure
 
